@@ -1,0 +1,79 @@
+# Results (12 Dec 2026, single run)
+
+Accuracy (%) = share of pairs where the grammatical sentence scores higher. 15,980 pairs, 16 phenomena.
+
+Pairs where both sentences have the same token count: Bilge-9B-base 57.5%, gemma-2-9b 45.0%, Kumru-2B 55.0%, Qwen3-8B-Base 51.5%.
+
+## Bilge-9B-base vs gemma-2-9b, per phenomenon
+
+| Scoring | Won | Tied | Lost | Mean difference |
+|---|---|---|---|---|
+| Summed log-prob | 15 | 1 | 0 | +3.7 |
+| Per token | 10 | 1 | 5 | +2.1 |
+| Per character | 12 | 4 | 0 | +3.9 |
+
+## Summed log-prob
+
+| Phenomenon | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base |
+|---|---|---|---|---|
+| anaphor_agreement | 93.2 | 90.9 | 93.8 | 52.3 |
+| argument_structure_ditransitive | 99.4 | 96.6 | 99.3 | 60.5 |
+| argument_structure_transitive | 99.1 | 91.8 | 98.5 | 53.6 |
+| binding | 98.4 | 97.8 | 98.6 | 19.4 |
+| determiners | 95.9 | 91.5 | 94.0 | 39.4 |
+| ellipsis | 69.1 | 57.9 | 56.0 | 37.5 |
+| irregular_forms | 100.0 | 99.9 | 100.0 | 97.8 |
+| island_effects | 89.1 | 75.9 | 81.2 | 95.3 |
+| nominalization | 97.4 | 95.7 | 99.2 | 78.0 |
+| npi_licensing | 97.8 | 97.2 | 98.3 | 94.2 |
+| passives | 99.7 | 99.3 | 99.8 | 99.9 |
+| quantifiers | 100.0 | 99.8 | 99.9 | 99.8 |
+| relative_clauses | 88.7 | 80.6 | 89.0 | 55.6 |
+| scrambling | 100.0 | 100.0 | 100.0 | 92.9 |
+| subject_verb_agreement | 96.9 | 90.7 | 97.4 | 60.6 |
+| suspended_affixation | 99.9 | 99.5 | 99.8 | 78.9 |
+| **Mean** | **95.3** | **91.6** | **94.1** | **69.7** |
+
+## Per token (summed log-prob / number of tokens)
+
+| Phenomenon | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base |
+|---|---|---|---|---|
+| anaphor_agreement | 93.2 | 85.6 | 91.5 | 54.5 |
+| argument_structure_ditransitive | 96.9 | 90.9 | 98.3 | 58.7 |
+| argument_structure_transitive | 97.8 | 90.2 | 97.1 | 55.6 |
+| binding | 98.4 | 99.6 | 98.6 | 22.1 |
+| determiners | 100.0 | 99.9 | 96.9 | 97.6 |
+| ellipsis | 69.1 | 57.9 | 58.6 | 37.5 |
+| irregular_forms | 93.7 | 96.8 | 97.4 | 97.8 |
+| island_effects | 36.7 | 48.5 | 35.9 | 47.0 |
+| nominalization | 92.0 | 83.3 | 95.8 | 70.9 |
+| npi_licensing | 84.1 | 82.8 | 84.2 | 72.8 |
+| passives | 43.4 | 33.7 | 66.3 | 17.9 |
+| quantifiers | 84.4 | 92.7 | 94.7 | 80.9 |
+| relative_clauses | 80.3 | 79.5 | 81.2 | 55.3 |
+| scrambling | 100.0 | 100.0 | 100.0 | 93.9 |
+| subject_verb_agreement | 96.9 | 91.2 | 96.8 | 71.2 |
+| suspended_affixation | 98.6 | 100.0 | 99.5 | 99.0 |
+| **Mean** | **85.3** | **83.3** | **87.1** | **64.5** |
+
+## Per character (summed log-prob / number of characters)
+
+| Phenomenon | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base |
+|---|---|---|---|---|
+| anaphor_agreement | 94.8 | 92.9 | 95.2 | 54.3 |
+| argument_structure_ditransitive | 98.7 | 96.3 | 99.2 | 55.3 |
+| argument_structure_transitive | 99.4 | 93.3 | 98.9 | 58.2 |
+| binding | 100.0 | 100.0 | 100.0 | 72.5 |
+| determiners | 100.0 | 100.0 | 99.9 | 99.8 |
+| ellipsis | 69.1 | 57.9 | 56.0 | 37.5 |
+| irregular_forms | 100.0 | 99.9 | 100.0 | 97.8 |
+| island_effects | 38.9 | 30.9 | 32.9 | 51.4 |
+| nominalization | 97.0 | 95.6 | 98.8 | 79.3 |
+| npi_licensing | 83.7 | 71.6 | 86.9 | 46.5 |
+| passives | 1.8 | 0.6 | 2.0 | 0.0 |
+| quantifiers | 88.1 | 80.4 | 93.4 | 32.9 |
+| relative_clauses | 88.6 | 82.3 | 89.3 | 57.7 |
+| scrambling | 100.0 | 100.0 | 100.0 | 93.2 |
+| subject_verb_agreement | 94.9 | 91.1 | 96.7 | 76.6 |
+| suspended_affixation | 100.0 | 100.0 | 100.0 | 99.9 |
+| **Mean** | **84.7** | **80.8** | **84.3** | **63.3** |
