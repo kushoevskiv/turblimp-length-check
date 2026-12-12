@@ -77,3 +77,15 @@ Pairs where both sentences have the same token count: Bilge-9B-base 57.5%, gemma
 | subject_verb_agreement | 94.9 | 91.1 | 96.7 | 76.6 |
 | suspended_affixation | 100.0 | 100.0 | 100.0 | 99.9 |
 | **Mean** | **84.7** | **80.8** | **84.3** | **63.3** |
+
+## Mean over 13 phenomena (passives, island_effects, quantifiers excluded)
+
+In these three phenomena the grammatical sentence is the shorter one in every pair, so summed scoring rewards length and normalised scoring penalises it. They are reported above, but left out of this average.
+
+| Scoring | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base |
+|---|---|---|---|---|
+| Summed log-prob | 95.1 | 91.5 | 94.1 | 63.1 |
+| Per token | 92.4 | 89.1 | 92.0 | 68.2 |
+| Per character | 94.3 | 90.8 | 93.9 | 71.4 |
+
+The ranking is the same under all three scorings: Bilge > Kumru > gemma > Qwen.
