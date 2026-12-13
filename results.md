@@ -89,3 +89,29 @@ In these three phenomena the grammatical sentence is the shorter one in every pa
 | Per character | 94.3 | 90.8 | 93.9 | 71.4 |
 
 The ranking is the same under all three scorings: Bilge > Kumru > gemma > Qwen.
+
+## Length balance per phenomenon (characters)
+
+Share of pairs where the grammatical sentence is shorter, longer or the same length as the ungrammatical one. Script: `length_balance.py` (dataset only, no model). This counts characters; token counts depend on each tokenizer.
+
+| Phenomenon | Grammatical shorter | Grammatical longer | Same length |
+|---|---|---|---|
+| anaphor_agreement | 12.1 | 28.3 | 59.6 |
+| argument_structure_ditransitive | 21.0 | 2.0 | 77.0 |
+| argument_structure_transitive | 2.0 | 14.0 | 84.0 |
+| binding | 0.0 | 100.0 | 0.0 |
+| determiners | 0.0 | 100.0 | 0.0 |
+| ellipsis | 0.0 | 0.0 | 100.0 |
+| irregular_forms | 0.0 | 0.0 | 100.0 |
+| island_effects | 100.0 | 0.0 | 0.0 |
+| nominalization | 5.0 | 6.0 | 89.0 |
+| npi_licensing | 96.0 | 4.0 | 0.0 |
+| passives | 100.0 | 0.0 | 0.0 |
+| quantifiers | 100.0 | 0.0 | 0.0 |
+| relative_clauses | 42.0 | 42.0 | 16.0 |
+| scrambling | 0.0 | 1.0 | 99.0 |
+| subject_verb_agreement | 18.0 | 52.0 | 30.0 |
+| suspended_affixation | 0.0 | 100.0 | 0.0 |
+| **13 phenomena (three above excluded)** | **15.1** | **34.6** | **50.3** |
+
+Across the 13 phenomena the grammatical sentence is more often the longer one, so summed scoring, if anything, works against the correct answer there. npi_licensing is a fourth phenomenon tilted the other way (grammatical shorter in 96% of pairs); binding, determiners and suspended_affixation are tilted against the grammatical sentence in every pair.
