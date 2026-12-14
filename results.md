@@ -130,6 +130,10 @@ Follow-up question: on npi_licensing per-token scoring drops every model by abou
 | Pairs where the ungrammatical sentence is exactly 1 token longer | 688 | 618 | 512 | 428 |
 | Cost of the differing span in those pairs (ungrammatical - grammatical) | -7.3 | -6.9 | -7.3 | -9.1 |
 
-Qwen's shorter pieces are not cheaper: its average token is the most expensive of the four. Per-token scoring picks the grammatical sentence only when the summed gap is larger than the average token cost times the number of extra tokens. That bar is roughly 4.7 for Bilge, 4.2 for gemma, 4.8 for Kumru and 6.9 for Qwen, while the summed gap is about 9 for all four, which fits Qwen losing the most.
+Qwen's shorter pieces are not cheaper: its average token is the most expensive of the four.
+
+Per-token scoring picks the grammatical sentence only when the summed gap is larger than the grammatical sentence's average token cost times the number of extra tokens. On pairs where the ungrammatical sentence is exactly one token longer, that bar is about the per-token cost itself: roughly 6.5 for Bilge, 5.0 for gemma, 5.4 for Kumru and 6.6 for Qwen, against summed gaps of 9.4 / 8.8 / 9.9 / 9.3. Bilge and Qwen have almost the same bar there, and per-token accuracy on those pairs is close (81.1 / 83.8 / 89.5 / 78.7).
+
+What separates Qwen is the length distribution: in 300 of its 1000 pairs the ungrammatical sentence is two tokens longer (Bilge 10, gemma 100, Kumru 181), so the bar doubles on almost a third of its pairs. (An earlier version of this section multiplied the average token cost by the average number of extra tokens; that mixes pairs with no extra token and pairs with one, and understated the bar. Thanks to Vladimir Beskorovainyi for catching it.)
 
 Caveat: in npi_licensing the extra token is usually the NPI itself ("hiç"), so length and the error sit on the same token. Per-token scoring partly divides away the signal it is meant to measure.
