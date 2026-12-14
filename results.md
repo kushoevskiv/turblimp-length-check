@@ -115,3 +115,21 @@ Share of pairs where the grammatical sentence is shorter, longer or the same len
 | **13 phenomena (three above excluded)** | **15.1** | **34.6** | **50.3** |
 
 Across the 13 phenomena the grammatical sentence is more often the longer one, so summed scoring, if anything, works against the correct answer there. npi_licensing is a fourth phenomenon tilted the other way (grammatical shorter in 96% of pairs); binding, determiners and suspended_affixation are tilted against the grammatical sentence in every pair.
+
+## npi_licensing: what one extra token costs each model
+
+Follow-up question: on npi_licensing per-token scoring drops every model by about 14 points but Qwen by 21. Qwen's tokens are the shortest, so is an extra token cheaper or more expensive for it? Script: `npi_token_cell.py` (same 1000 pairs, log-probability kept per token).
+
+| | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base |
+|---|---|---|---|---|
+| Tokens, grammatical / ungrammatical | 7.19 / 7.93 | 11.10 / 11.92 | 8.12 / 9.02 | 13.16 / 14.20 |
+| Characters per token | 5.15 | 3.38 | 4.54 | 2.85 |
+| Mean log-prob per token | -6.39 | -5.13 | -5.28 | -6.59 |
+| Summed gap (grammatical - ungrammatical) | 8.77 | 8.97 | 9.28 | 9.19 |
+| Accuracy, summed / per token | 97.8 / 84.1 | 97.2 / 82.8 | 98.3 / 84.2 | 94.1 / 72.8 |
+| Pairs where the ungrammatical sentence is exactly 1 token longer | 688 | 618 | 512 | 428 |
+| Cost of the differing span in those pairs (ungrammatical - grammatical) | -7.3 | -6.9 | -7.3 | -9.1 |
+
+Qwen's shorter pieces are not cheaper: its average token is the most expensive of the four. Per-token scoring picks the grammatical sentence only when the summed gap is larger than the average token cost times the number of extra tokens. That bar is roughly 4.7 for Bilge, 4.2 for gemma, 4.8 for Kumru and 6.9 for Qwen, while the summed gap is about 9 for all four, which fits Qwen losing the most.
+
+Caveat: in npi_licensing the extra token is usually the NPI itself ("hiç"), so length and the error sit on the same token. Per-token scoring partly divides away the signal it is meant to measure.

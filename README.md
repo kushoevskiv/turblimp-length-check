@@ -37,6 +37,8 @@ In `passives`, `island_effects` and `quantifiers` the grammatical sentence is th
 
 `kaggle_cell.py` is the exact cell that produced these numbers (variable names and log messages are in Turkish: `toplam` = summed, `token_basina` = per token, `karakter_basina` = per character). Paste it into a Kaggle notebook with a GPU and internet on, and add an `HF_TOKEN` secret (Gemma needs an accepted licence). Results are saved to `/kaggle/working/uzunluk.json`. Set the `MODELLER` environment variable to a comma-separated list to test other models.
 
+`npi_token_cell.py` is the follow-up cell for npi_licensing only: it keeps the log-probability of every token and reports what the extra token costs each model (results at the end of `results.md`).
+
 ## Credits
 
 Sentence pairs: TurBLiMP by Ezgi Başar et al. This repository only contains the scoring script and results.
