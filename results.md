@@ -136,4 +136,31 @@ Per-token scoring picks the grammatical sentence only when the summed gap is lar
 
 What separates Qwen is the length distribution: in 300 of its 1000 pairs the ungrammatical sentence is two tokens longer (Bilge 10, gemma 100, Kumru 181), so the bar doubles on almost a third of its pairs. (An earlier version of this section multiplied the average token cost by the average number of extra tokens; that mixes pairs with no extra token and pairs with one, and understated the bar. Thanks to Vladimir Beskorovainyi for catching it.)
 
-Caveat: in npi_licensing the extra token is usually the NPI itself ("hiç"), so length and the error sit on the same token. Per-token scoring partly divides away the signal it is meant to measure.
+Caveat: in npi_licensing the ungrammatical sentence adds the NPI itself ("asla", "sakın", "hiç kimseye" ...), so length and the error sit on the same tokens. Per-token scoring partly divides away the signal it is meant to measure. The next section shows which words.
+
+## npi_licensing: which words Qwen splits, and a one-token rewrite
+
+Follow-up question: Qwen's 300 two-token pairs come almost entirely from two words. A tokenizer-only check shows 170 are "asla" (" as" + "la"), 80 are "sakın" (" sak" + "ın") and 38 are "hiç kimseye"; Qwen keeps " hiç" as one token, Kumru keeps "asla" whole. Two checks (script: `npi_group_cell.py`, same 1000 pairs, Qwen3-8B-Base and Kumru-2B):
+
+1. Rewrite the 180 "asla" pairs with " hiç", an NPI with the same licensing that Qwen keeps as one token (e.g. "Bu sırrı ona hiç söyleyebilirsin."). The grammatical sentence is unchanged.
+2. Score the 38 "hiç kimseye" pairs on their own.
+
+Accuracy, summed / per token (extra tokens in the ungrammatical sentence in brackets):
+
+| Pairs | n | Qwen3-8B-Base | Kumru-2B |
+|---|---|---|---|
+| asla | 180 | 100.0 / 70.0 (+1.94) | 100.0 / 95.6 (+0.95) |
+| **asla rewritten as hiç** | 180 | **100.0 / 96.7** (+0.94) | 100.0 / 95.6 (+1.01) |
+| sakın | 90 | 97.8 / 44.4 (+1.78) | 100.0 / 60.0 (+1.89) |
+| hiç kimseye | 38 | 100.0 / 18.4 (+2.00) | 92.1 / 71.1 (+0.89) |
+| everything else | 692 | 91.9 / 80.2 (+0.65) | 98.0 / 85.1 (+0.76) |
+| +1 token, all | | 98.4 / 78.7 (428) | 99.4 / 89.5 (512) |
+| +2 tokens, all | | 99.7 / 51.7 (300) | 100.0 / 48.1 (181) |
+| +2 tokens, asla and sakın excluded | | 98.0 / 14.0 (50) | 100.0 / 43.3 (90) |
+| all npi_licensing | 1000 | 94.2 / 72.8 | 98.3 / 84.2 |
+
+- With a one-token NPI, Qwen's per-token accuracy on the "asla" pairs goes from 70.0 to 96.7, level with Kumru. The drop came from how "asla" is split, not from Qwen missing the negation: summed accuracy is 100 either way.
+- "sakın" has no one-token synonym in either tokenizer, and both models drop on it (44.4 / 60.0).
+- The 38 "hiç kimseye" pairs behave like the rest of Qwen's two-token pairs, and are the worst group: the summed gap is about 8.6, while two extra tokens cost about 2 × 6.2 = 12.4. In Kumru the same pairs are mostly one token longer (the grammatical sentence's "birine" splits differently) and per-token accuracy is 71.1.
+
+So on npi_licensing, the gap between Qwen and the others under per-token scoring is mostly a property of two words in Qwen's tokenizer combined with the normalization. Thanks to Vladimir Beskorovainyi for suggesting the rewrite test.

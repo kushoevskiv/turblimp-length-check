@@ -39,6 +39,8 @@ In `passives`, `island_effects` and `quantifiers` the grammatical sentence is th
 
 `npi_token_cell.py` is the follow-up cell for npi_licensing only: it keeps the log-probability of every token and reports what the extra token costs each model (results at the end of `results.md`).
 
+`npi_group_cell.py` splits npi_licensing by the NPI word (asla / sakın / hiç kimseye / other) for Qwen3-8B-Base and Kumru-2B, and reruns the "asla" pairs with the one-token NPI "hiç" (results in the last section of `results.md`).
+
 ## Credits
 
 Sentence pairs: TurBLiMP by Ezgi Başar et al. This repository only contains the scoring script and results.
