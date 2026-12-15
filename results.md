@@ -161,6 +161,6 @@ Accuracy, summed / per token (extra tokens in the ungrammatical sentence in brac
 
 - With a one-token NPI, Qwen's per-token accuracy on the "asla" pairs goes from 70.0 to 96.7, level with Kumru. The drop came from how "asla" is split, not from Qwen missing the negation: summed accuracy is 100 either way.
 - "sakın" has no one-token synonym in either tokenizer, and both models drop on it (44.4 / 60.0).
-- The 38 "hiç kimseye" pairs behave like the rest of Qwen's two-token pairs, and are the worst group: the summed gap is about 8.6, while two extra tokens cost about 2 × 6.2 = 12.4. In Kumru the same pairs are mostly one token longer (the grammatical sentence's "birine" splits differently) and per-token accuracy is 71.1.
+- The 38 "hiç kimseye" pairs behave like the rest of Qwen's two-token pairs, and are the worst group: the summed gap is about 8.6, while two extra tokens cost about 2 × 6.2 = 12.4. In Kumru the same pairs are mostly one token longer, because inside the sentence it keeps both "birine" and "kimseye" as single tokens (Qwen: " bir" + "ine" vs " hiç" + " kim" + "sey" + "e"), and per-token accuracy is 71.1.
 
 So on npi_licensing, the gap between Qwen and the others under per-token scoring is mostly a property of two words in Qwen's tokenizer combined with the normalization. Thanks to Vladimir Beskorovainyi for suggesting the rewrite test.
