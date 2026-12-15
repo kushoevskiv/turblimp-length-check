@@ -78,6 +78,25 @@ Pairs where both sentences have the same token count: Bilge-9B-base 57.5%, gemma
 | suspended_affixation | 100.0 | 100.0 | 100.0 | 99.9 |
 | **Mean** | **84.7** | **80.8** | **84.3** | **63.3** |
 
+## Where the three scorings disagree
+
+Spread = highest minus lowest accuracy across summed, per-token and per-character scoring, in points. Spreads over 10 are in bold.
+
+| Phenomenon | Bilge-9B-base | gemma-2-9b | Kumru-2B | Qwen3-8B-Base | Kind |
+|---|---|---|---|---|---|
+| passives | **97.9** | **98.7** | **97.8** | **99.9** | length, all models |
+| island_effects | **52.4** | **45.0** | **48.3** | **48.3** | length, all models |
+| npi_licensing | **14.1** | **25.6** | **14.1** | **47.7** | length, much larger for Qwen |
+| quantifiers | **15.6** | **19.4** | 6.5 | **66.9** | length, much larger for Qwen |
+| determiners | 4.1 | 8.5 | 5.9 | **60.4** | Qwen only |
+| binding | 1.6 | 2.2 | 1.4 | **53.1** | Qwen only |
+| suspended_affixation | 1.4 | 0.5 | 0.5 | **21.0** | Qwen only |
+| subject_verb_agreement | 2.0 | 0.5 | 0.7 | **16.0** | Qwen only |
+| nominalization | 5.4 | **12.4** | 3.4 | 8.4 | gemma only |
+| the other 7 phenomena | ≤ 8.4 | ≤ 7.3 | ≤ 8.1 | ≤ 5.2 | agree |
+
+Two kinds of disagreement show up. In passives and island_effects every model swings by 45-100 points, because the grammatical sentence is shorter in every pair: that is the length of the test items, not the models. In determiners, binding, suspended_affixation and subject_verb_agreement only Qwen swings, which points at its tokenizer (as in the npi_licensing check below, where swapping one word Qwen splits moved it from 70.0 to 96.7 per token). A per-token benchmark therefore partly ranks vocabularies: a model that splits the key word pays for it on every pair.
+
 ## Mean over 13 phenomena (passives, island_effects, quantifiers excluded)
 
 In these three phenomena the grammatical sentence is the shorter one in every pair, so summed scoring rewards length and normalised scoring penalises it. They are reported above, but left out of this average.
