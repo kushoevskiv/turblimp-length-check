@@ -109,6 +109,18 @@ In these three phenomena the grammatical sentence is the shorter one in every pa
 
 The ranking is the same under all three scorings: Bilge > Kumru > gemma > Qwen.
 
+## Ceiling phenomena (Bilge and gemma both at 100)
+
+A phenomenon where both models score 100.0 cannot separate them, but it still counts in the mean. How many sit there depends on the scoring. They stay in every average on this page; this table shows the count and the mean without them. Means here are computed from the rounded per-phenomenon tables above.
+
+| Scoring | At 100 vs 100 | Bilge / gemma, all 16 | Bilge / gemma, ceiling removed | Gap, all 16 | Gap, ceiling removed |
+|---|---|---|---|---|---|
+| Summed log-prob | 1 (scrambling) | 95.3 / 91.6 | 95.0 / 91.0 (15) | +3.7 | +4.0 |
+| Per token | 1 (scrambling) | 85.3 / 83.3 | 84.4 / 82.2 (15) | +2.0 | +2.2 |
+| Per character | 4 (binding, determiners, scrambling, suspended_affixation) | 84.7 / 80.8 | 79.6 / 74.4 (12) | +3.9 | +5.2 |
+
+Removing the ties only widens the gap, because they add zero to it. Per character Bilge never loses to gemma: 12 won, 4 tied (all at 100), 0 lost. Thanks to Vladimir Beskorovainyi for raising this.
+
 ## Length balance per phenomenon (characters)
 
 Share of pairs where the grammatical sentence is shorter, longer or the same length as the ungrammatical one. Script: `length_balance.py` (dataset only, no model). This counts characters; token counts depend on each tokenizer.
