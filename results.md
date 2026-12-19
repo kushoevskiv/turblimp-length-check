@@ -195,3 +195,28 @@ Accuracy, summed / per token (extra tokens in the ungrammatical sentence in brac
 - The 38 "hiç kimseye" pairs behave like the rest of Qwen's two-token pairs, and are the worst group: the summed gap is about 8.6, while two extra tokens cost about 2 × 6.2 = 12.4. In Kumru the same pairs are mostly one token longer, because inside the sentence it keeps both "birine" and "kimseye" as single tokens (Qwen: " bir" + "ine" vs " hiç" + " kim" + "sey" + "e"), and per-token accuracy is 71.1.
 
 So on npi_licensing, the gap between Qwen and the others under per-token scoring is mostly a property of two words in Qwen's tokenizer combined with the normalization. Thanks to Vladimir Beskorovainyi for suggesting the rewrite test.
+
+## island_effects: pairs with equal token counts
+
+Follow-up question: in island_effects the grammatical sentence always has fewer characters, but some pairs have the same number of tokens on both sides. Does Bilge or gemma lead on those? Script: `island_equal_token_cell.py` (same 1000 pairs).
+
+"Equal" depends on the tokenizer, and no pair is equal for both models:
+
+| Pairs | n | Extra tokens in the ungrammatical sentence, Bilge | Extra tokens, gemma |
+|---|---|---|---|
+| equal for gemma | 351 | +1 in every pair | 0 |
+| equal for Bilge | 70 | 0 | +1 (39 pairs), +2 (17), +3 (14) |
+| equal for both | 0 | | |
+
+Accuracy:
+
+| Pairs | n | Summed, Bilge / gemma | Per token, Bilge / gemma | Only Bilge right / only gemma right (summed) |
+|---|---|---|---|---|
+| all | 1000 | 89.1 / 75.9 | 36.8 / 48.5 | 188 / 56 |
+| equal for gemma | 351 | 93.4 / 86.0 | 29.3 / 86.0 | 45 / 19 |
+| equal for Bilge | 70 | 97.1 / 52.9 | 97.1 / 12.9 | 31 / 0 |
+
+- On the 351 pairs the leader depends on the scoring. The extra token helps Bilge when summed and hurts it per token, so this set does not settle the comparison.
+- On the 70 pairs the extra tokens are on gemma's side, so summed scoring should favour gemma. Bilge still leads, 97.1 to 52.9.
+
+That is a hint in Bilge's favour, not proof: 70 pairs is a small set. Thanks to Vladimir Beskorovainyi for the question.
