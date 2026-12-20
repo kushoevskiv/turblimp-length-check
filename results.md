@@ -219,4 +219,35 @@ Accuracy:
 - On the 351 pairs the leader depends on the scoring. The extra token helps Bilge when summed and hurts it per token, so this set does not settle the comparison.
 - On the 70 pairs the extra tokens are on gemma's side, so summed scoring should favour gemma. Bilge still leads, 97.1 to 52.9.
 
-That is a hint in Bilge's favour, not proof: 70 pairs is a small set. Thanks to Vladimir Beskorovainyi for the question.
+The lead on the 70 pairs turned out to be mostly about the capital letter at the start of the sentence, see the next section. Thanks to Vladimir Beskorovainyi for the question.
+
+## island_effects: the 70 pairs without the capital letter (20 Dec 2026)
+
+In all 70 pairs that are equal for Bilge, the grammatical sentence starts with "Kimin" (37) or "Neyi" (33), which Bilge splits (K + imin, N + eyi). Follow-up question: does its lead survive if the word is lowercased, or if another word comes first? Script: `island_sentence_start_cell.py` (single run).
+
+| Version | n | Summed, Bilge / gemma | Per token, Bilge / gemma | Only Bilge right / only gemma right (summed) | Exact McNemar p | Mean extra tokens in the ungrammatical sentence, Bilge / gemma |
+|---|---|---|---|---|---|---|
+| original | 70 | 97.1 / 52.9 | 97.1 / 12.9 | 31 / 0 | 1e-9 | 0 / +1.64 |
+| lowercase | 70 | 98.6 / 90.0 | 98.6 / 47.1 | 7 / 1 | 0.07 | 0 / +1.17 |
+| lowercase, equal for both | 18 | 94.4 / 66.7 | 94.4 / 66.7 | 6 / 1 | 0.125 | 0 / 0 |
+| "Peki" in front | 70 | 94.3 / 85.7 | 40.0 / 61.4 | 9 / 3 | 0.15 | +1 / +0.64 |
+| "Acaba" in front | 70 | 80.0 / 95.7 | 24.3 / 75.7 | 2 / 13 | 0.007 | +1 / +0.64 |
+| "Ama" in front | 70 | 98.6 / 90.0 | 37.1 / 58.6 | 7 / 1 | 0.07 | +1 / +0.64 |
+
+Summed accuracy by first word, Bilge / gemma:
+
+| Version | Kimin (37) | Neyi (33) |
+|---|---|---|
+| original | 100.0 / 91.9 | 93.9 / 9.1 |
+| lowercase | 100.0 / 100.0 | 97.0 / 78.8 |
+| "Peki" in front | 100.0 / 83.8 | 87.9 / 87.9 |
+| "Acaba" in front | 97.3 / 94.6 | 60.6 / 97.0 |
+| "Ama" in front | 100.0 / 100.0 | 97.0 / 78.8 |
+
+- Most of the original gap comes from gemma failing on a sentence-initial, capitalised "Neyi": 9.1, against 78.8 once it is lowercase. It is not a general lead on island effects.
+- With "Acaba" in front gemma leads, even though the extra token in the ungrammatical sentence helps Bilge there under summed scoring.
+- Lowercasing does not stop the split in Bilge (k + imin), so its counts stay equal. A word in front does stop it, and then the ungrammatical sentence is one token longer for Bilge in every pair.
+- The 18 lowercase pairs that are equal for both models are the only set here where length favours neither, and they are too few to settle it.
+- The pairs share templates, so they are not independent and the p-values are probably too optimistic.
+
+TurBLiMP does not need the wh word first: 69 of the 70 pairs already have a version in the dataset with a word such as "Peki" or "Acaba" in front. Thanks to Vladimir Beskorovainyi for suggesting the check.
