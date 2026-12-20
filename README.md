@@ -26,6 +26,10 @@ Bilge stays ahead on average under all three, but "15 of 16" only holds for summ
 
 In `passives`, `island_effects` and `quantifiers` the grammatical sentence is the shorter one in every pair. Summed scoring partly gets these right for free, and length normalisation pushes the other way: under per-character scoring, `passives` drops to 0–2% for every model. Read those rows as a property of the scoring, not of the models.
 
+## Caveat: one space changes the per-token result
+
+The numbers above score each sentence without a space in front. lm-evaluation-harness adds one. With that space Bilge and gemma are level per token (82.3 and 82.6 instead of 85.3 and 83.3), while the summed scores stay the same. This reproduces the per-token averages of an independent evaluation, [arXiv 2612.28365](https://arxiv.org/abs/2612.28365). Details are in the last section of `results.md`.
+
 ## Setup
 
 - Data: TurBLiMP at commit `297de13`, `data/base/augmented_*.csv`, first 1,000 pairs per phenomenon, pairs with identical sentences skipped: 15,980 pairs.
@@ -43,7 +47,9 @@ In `passives`, `island_effects` and `quantifiers` the grammatical sentence is th
 
 `island_equal_token_cell.py` compares Bilge and gemma on the island_effects pairs that have equal token counts (results near the end of `results.md`).
 
-`island_sentence_start_cell.py` rescores the 70 pairs that are equal for Bilge with the first word lowercased or with another word in front. Most of Bilge's lead on them disappears (last section of `results.md`).
+`leading_space_cell.py` repeats the main run for Bilge and gemma with a space before each sentence (last section of `results.md`).
+
+`island_sentence_start_cell.py` rescores the 70 pairs that are equal for Bilge with the first word lowercased or with another word in front. Most of Bilge's lead on them disappears (results near the end of `results.md`).
 
 ## Credits
 

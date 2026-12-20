@@ -251,3 +251,19 @@ Summed accuracy by first word, Bilge / gemma:
 - The pairs share templates, so they are not independent and the p-values are probably too optimistic.
 
 TurBLiMP does not need the wh word first: 69 of the 70 pairs already have a version in the dataset with a word such as "Peki" or "Acaba" in front. Thanks to Vladimir Beskorovainyi for suggesting the check.
+
+## A space before the sentence (20 Dec 2026)
+
+An independent evaluation of Bilge ([arXiv 2612.28365](https://arxiv.org/abs/2612.28365), data in [bilge-eval](https://github.com/oguzhankatar/bilge-eval)) scored the same 15,980 pairs with lm-evaluation-harness. Its summed scores match the ones above, but its per-token order is reversed. The harness puts a space before each sentence, this repository did not. Adding that space to my script (`leading_space_cell.py`, single run) gives their averages:
+
+| Run | Summed, Bilge / gemma | Per token, Bilge / gemma | Per character, Bilge / gemma |
+|---|---|---|---|
+| no space (12 Dec) | 95.3 / 91.6 | 85.3 / 83.3 | 84.7 / 80.8 |
+| with a space (20 Dec) | 95.4 / 91.7 | 82.3 / 82.6 | 83.6 / 80.3 |
+| bilge-eval | 95.4 / 91.7 | 82.3 / 82.7 | - |
+
+- Per token, every one of the 16 phenomena is within 0.7 points of the paper's value for both models.
+- The space changes how the first word is split. Bilge reads "Kimin" as K + imin without it and as one token with it.
+- Summed scores barely move. Per-token scores do, because the token count is the divisor. The biggest drops for Bilge are passives (43.4 to 29.1), irregular_forms (93.7 to 84.4) and quantifiers (84.4 to 75.7).
+- With the space the two models are 0.3 points apart per token, so I would call that a tie rather than a win for gemma.
+- Neither setup is wrong, but per-token TurBLiMP numbers are only comparable if both runs treat the start of the sentence the same way.
