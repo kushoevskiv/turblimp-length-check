@@ -6,7 +6,7 @@ if os.path.exists("/kaggle"):
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-# TEK FARK: her cümlenin başına bir boşluk (lm-evaluation-harness böyle yapıyor). Karakter sayısı boşluksuz sayılır.
+# TEK FARK: her cümlenin başına bir boşluk (bilge-eval görev dosyaları lm-evaluation-harness'in varsayılan ayırıcısını kullandığı için böyle). Karakter sayısı boşluksuz sayılır.
 # Toplam log-olasılık kısa cümleyi kayırır. Aynı geçişte üç puan: toplam, token başına, karakter başına.
 MODELLER = os.environ.get("MODELLER", "BILGEM-AI/Bilge-9B-base,google/gemma-2-9b").split(",")
 BOSLUK = " "

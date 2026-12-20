@@ -254,7 +254,7 @@ TurBLiMP does not need the wh word first: 69 of the 70 pairs already have a vers
 
 ## A space before the sentence (20 Dec 2026)
 
-An independent evaluation of Bilge ([arXiv 2612.28365](https://arxiv.org/abs/2612.28365), data in [bilge-eval](https://github.com/oguzhankatar/bilge-eval)) scored the same 15,980 pairs with lm-evaluation-harness. Its summed scores match the ones above, but its per-token order is reversed. The harness puts a space before each sentence, this repository did not. Adding that space to my script (`leading_space_cell.py`, single run) gives their averages:
+An independent evaluation of Bilge ([arXiv 2612.28365](https://arxiv.org/abs/2612.28365), data in [bilge-eval](https://github.com/oguzhankatar/bilge-eval)) scored the same 15,980 pairs with lm-evaluation-harness. Its summed scores match the ones above, but its per-token order is reversed. Their task files leave the harness's default separator on, which puts a space before each sentence; this repository did not have one. (Corrected 20 Dec: an earlier version said the harness always does this. Its built-in `turblimp` task sets `target_delimiter: ""`, so it adds no space.) Adding that space to my script (`leading_space_cell.py`, single run) gives their averages:
 
 | Run | Summed, Bilge / gemma | Per token, Bilge / gemma | Per character, Bilge / gemma |
 |---|---|---|---|

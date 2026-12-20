@@ -28,7 +28,7 @@ In `passives`, `island_effects` and `quantifiers` the grammatical sentence is th
 
 ## Caveat: one space changes the per-token result
 
-The numbers above score each sentence without a space in front. lm-evaluation-harness adds one. With that space Bilge and gemma are level per token (82.3 and 82.6 instead of 85.3 and 83.3), while the summed scores stay the same. This reproduces the per-token averages of an independent evaluation, [arXiv 2612.28365](https://arxiv.org/abs/2612.28365). Details are in the last section of `results.md`.
+The numbers above score each sentence without a space in front. lm-evaluation-harness adds one by default, unless the task turns it off (its built-in `turblimp` task does, the bilge-eval task files do not). With that space Bilge and gemma are level per token (82.3 and 82.6 instead of 85.3 and 83.3), while the summed scores stay the same. This reproduces the per-token averages of an independent evaluation, [arXiv 2612.28365](https://arxiv.org/abs/2612.28365). Details are in the last section of `results.md`.
 
 ## Setup
 
